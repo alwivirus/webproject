@@ -2,15 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-sans: "Plus Jakarta Sans";
+  --font-display: "Space Grotesk";
+  --font-mono: "JetBrains Mono";
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #090909;
+    background-color: #070707;
     color: #f2f2f2;
   }
 
   body {
-    background-color: #090909;
+    background-color: #070707;
     color: #f2f2f2;
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
@@ -93,6 +99,85 @@
   background-size: 64px 64px;
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 90%);
   -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 90%);
+}
+
+/* ==========================================================================
+   SPOTIFY-STYLE EQUALIZER BARS & CUSTOM MONOCHROME SCRUBBER
+   ========================================================================== */
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.eq-bars i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  background-color: #ffffff;
+  border-radius: 999px;
+  transform-origin: bottom;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.eq-bars--dark i {
+  background-color: #080808;
+}
+
+.eq-bars i:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.eq-bars i:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.eq-bars i:nth-child(3) {
+  animation-delay: 0.44s;
+}
+
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.spotify-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+}
+
+.spotify-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 0;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+  transition: transform 0.15s ease;
+}
+
+.spotify-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.spotify-range::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 0;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
 }
 
 /* Smooth Scroll Reveal */

@@ -5,25 +5,28 @@ import { ACCOUNT_GUARANTEES, WHATSAPP_HUBS } from "@/data/catalog";
 import {
   ArrowUpRightIcon,
   BroadcastIcon,
-  CopyIcon,
+  ShieldLockIcon,
   WhatsAppIcon,
 } from "./BrandIcons";
 
-interface AkunGameSectionProps {
-  onCopy: (value: string, label: string) => void;
-}
-
-export default function AkunGameSection({ onCopy }: AkunGameSectionProps) {
+export default function AkunGameSection() {
   return (
     <section
       id="akun-game"
-      className="border-t border-neutral-800/80 bg-[#0e0e0e] py-20 sm:py-24"
+      className="relative overflow-hidden border-t border-white/[0.08] bg-[#0b0b0b] py-20 sm:py-24"
     >
-      <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-6">
+      {/* Subtle monochrome top glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 h-[280px] w-[720px] -translate-x-1/2 rounded-full bg-white/[0.03] blur-[110px]"
+      />
+
+      <div className="relative mx-auto w-full max-w-[1160px] px-5 sm:px-6">
         {/* Section Header */}
-        <div className="reveal mb-11 flex flex-col justify-between gap-4 lg:flex-row lg:items-end lg:gap-8">
+        <div className="reveal mb-12 flex flex-col justify-between gap-4 lg:flex-row lg:items-end lg:gap-8">
           <div className="max-w-[520px]">
-            <span className="mb-2.5 inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500">
+            <span className="mb-2.5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500">
+              <span className="h-px w-5 bg-neutral-600" />
               PRODUK 02 // GAME ACCOUNT HUB
             </span>
             <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
@@ -37,21 +40,27 @@ export default function AkunGameSection({ onCopy }: AkunGameSectionProps) {
           </p>
         </div>
 
-        {/* Official WhatsApp Group & Channel Cards */}
+        {/* Official WhatsApp Group & Channel Cards (No Raw URLs Exposed) */}
         <div className="grid gap-6 lg:grid-cols-2">
           {WHATSAPP_HUBS.map((hub) => {
             const isGroup = hub.variant === "group";
             return (
               <article
                 key={hub.id}
-                className="reveal flex flex-col rounded-2xl border border-neutral-800 bg-[#121212] p-6 transition hover:-translate-y-0.5 hover:border-neutral-600 sm:p-7"
+                className="reveal group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-b from-white/[0.045] to-white/[0.012] p-6 shadow-[0_18px_50px_rgba(0,0,0,0.55)] transition duration-300 hover:-translate-y-1 hover:border-white/25 sm:p-7"
               >
+                {/* Top Hairline Shimmer */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-60 transition group-hover:opacity-100"
+                />
+
                 <div className="mb-6 flex items-center justify-between gap-4">
                   <div
-                    className={`flex h-12 w-12 items-center justify-center rounded-xl ${
+                    className={`flex h-12 w-12 items-center justify-center rounded-xl transition duration-300 group-hover:scale-105 ${
                       isGroup
-                        ? "bg-white text-black"
-                        : "border border-neutral-700 bg-[#1a1a1a] text-white"
+                        ? "bg-white text-black shadow-[0_0_24px_rgba(255,255,255,0.22)]"
+                        : "border border-white/15 bg-white/[0.06] text-white"
                     }`}
                   >
                     {isGroup ? (
@@ -66,7 +75,7 @@ export default function AkunGameSection({ onCopy }: AkunGameSectionProps) {
                       className={`rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.1em] ${
                         isGroup
                           ? "bg-white text-black"
-                          : "border border-neutral-700 text-neutral-300"
+                          : "border border-white/20 bg-white/[0.04] text-neutral-200"
                       }`}
                     >
                       {hub.badge}
@@ -84,30 +93,25 @@ export default function AkunGameSection({ onCopy }: AkunGameSectionProps) {
                   {hub.description}
                 </p>
 
-                {/* URL Preview + Copy */}
-                <div className="mt-auto mb-5 flex items-center justify-between gap-2.5 rounded-lg border border-neutral-800 bg-[#090909] px-3 py-2.5">
-                  <span className="truncate font-mono text-xs text-neutral-400">
-                    {hub.displayUrl}
+                {/* Clean Private-Access Status Bar (Replaces Raw URL) */}
+                <div className="mt-auto mb-5 flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-black/50 px-3.5 py-3">
+                  <div className="flex min-w-0 items-center gap-2 text-xs text-neutral-300">
+                    <ShieldLockIcon className="h-4 w-4 shrink-0 text-white" />
+                    <span className="truncate">{hub.accessMeta}</span>
+                  </div>
+                  <span className="shrink-0 rounded-md border border-white/15 bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-neutral-200">
+                    {hub.statusLabel}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => onCopy(hub.url, hub.copyLabel)}
-                    title={`Salin ${hub.copyLabel}`}
-                    aria-label={`Salin ${hub.copyLabel}`}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-neutral-800 text-neutral-400 transition hover:border-neutral-600 hover:bg-neutral-900 hover:text-white"
-                  >
-                    <CopyIcon className="h-4 w-4" />
-                  </button>
                 </div>
 
                 <a
                   href={hub.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition ${
+                  className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition ${
                     isGroup
-                      ? "bg-white text-black hover:bg-neutral-200"
-                      : "border border-neutral-700 bg-[#1a1a1a] text-white hover:border-neutral-500 hover:bg-[#222222]"
+                      ? "bg-white text-black shadow-[0_8px_30px_rgba(255,255,255,0.14)] hover:bg-neutral-200"
+                      : "border border-white/15 bg-white/[0.07] text-white hover:border-white/35 hover:bg-white/[0.12]"
                   }`}
                 >
                   <span>{hub.ctaLabel}</span>
@@ -123,7 +127,7 @@ export default function AkunGameSection({ onCopy }: AkunGameSectionProps) {
           {ACCOUNT_GUARANTEES.map((item) => (
             <div
               key={item.code}
-              className="rounded-xl border border-neutral-800 bg-[#121212] p-5"
+              className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 transition hover:border-white/20"
             >
               <span className="mb-2 block font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-white">
                 {item.code}

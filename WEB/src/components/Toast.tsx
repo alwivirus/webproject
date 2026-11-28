@@ -14,10 +14,10 @@ export default function Toast({ message }: ToastProps) {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-6 left-4 right-4 z-[900] inline-flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-3 text-xs font-semibold text-black shadow-[0_14px_40px_rgba(0,0,0,0.75)] sm:left-auto sm:right-6 sm:justify-start sm:text-sm"
+      className="fixed left-1/2 top-[84px] z-[900] inline-flex -translate-x-1/2 items-center justify-center gap-2 rounded-full border border-white/20 bg-white px-4 py-2.5 text-xs font-semibold text-black shadow-[0_14px_40px_rgba(0,0,0,0.8)] sm:text-sm"
     >
       <CheckIcon className="h-4 w-4 shrink-0" />
-      <span>{message}</span>
+      <span className="whitespace-nowrap">{message}</span>
     </div>
   );
 }

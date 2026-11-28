@@ -13,20 +13,22 @@ export interface WhatsAppChannelItem {
   category: string;
   title: string;
   description: string;
+  accessMeta: string;
+  statusLabel: string;
   url: string;
-  displayUrl: string;
   ctaLabel: string;
-  copyLabel: string;
   variant: "group" | "channel";
 }
 
 export interface OwnerContact {
   id: "tiktok" | "instagram" | "wa-main" | "wa-backup";
+  category: "social" | "whatsapp";
   platform: string;
   badge: string;
-  handle: string;
-  copyValue: string;
-  copyLabel: string;
+  title: string;
+  subtitle: string;
+  copyValue?: string;
+  copyLabel?: string;
   description: string;
   href: string;
   ctaLabel: string;
@@ -38,17 +40,57 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface LyricCue {
+  time: number;
+  line: string;
+}
+
 export const SITE_INFO = {
   brand: "VELZXD",
   tagline: "OFFICIAL STORE",
   subtitle: "OPTIMIZER & GAME ACCOUNT HUB",
   ownerRole: "Owner & Developer",
+  logoPath: "/images/velzxd-logo.png",
   introVideoPath: "/videos/intro.mp4",
   waPrimaryNumber: "6282324634848",
-  waPrimaryDisplay: "082324634848",
   waBackupNumber: "628888268989",
-  waBackupDisplay: "08888268989",
 } as const;
+
+export const MUSIC_TRACK = {
+  title: "Perfect (Lyrics)",
+  artist: "Ed Sheeran",
+  album: "÷ (Deluxe)",
+  durationSec: 263,
+  youtubeIds: ["kPhpHvnnn0Q", "2Vv-BfVoq4g", "cNGjD0VG4R8"],
+  spotifyUrl: "https://open.spotify.com/track/0tgV32WnUEkVQO7ixNkZ5P",
+} as const;
+
+export const PERFECT_LYRIC_CUES: LyricCue[] = [
+  { time: 0, line: "Ed Sheeran — Perfect (Lyrics)" },
+  { time: 3, line: "I found a love for me..." },
+  { time: 11, line: "Darling, just dive right in and follow my lead" },
+  { time: 18, line: "Well, I found a girl, beautiful and sweet" },
+  { time: 26, line: "Oh, I never knew you were the someone waiting for me" },
+  { time: 33, line: "'Cause we were just kids when we fell in love" },
+  { time: 41, line: "I will not give you up this time" },
+  { time: 48, line: "But darling, just kiss me slow, your heart is all I own" },
+  { time: 62, line: "Baby, I'm dancing in the dark with you between my arms" },
+  { time: 73, line: "Barefoot on the grass, listening to our favourite song" },
+  { time: 80, line: "When you said you looked a mess, I whispered underneath my breath" },
+  { time: 89, line: "Darling, you look perfect tonight" },
+  { time: 101, line: "Well, I found a woman, stronger than anyone I know" },
+  { time: 116, line: "I found a lover, to carry more than just my secrets" },
+  { time: 132, line: "We are still kids, but we're so in love" },
+  { time: 147, line: "Darling, just hold my hand, be my girl, I'll be your man" },
+  { time: 162, line: "Baby, I'm dancing in the dark with you between my arms" },
+  { time: 173, line: "Barefoot on the grass, listening to our favourite song" },
+  { time: 181, line: "When I saw you in that dress, looking so beautiful" },
+  { time: 189, line: "Darling, you look perfect tonight" },
+  { time: 205, line: "♪ Instrumental Interlude ♪" },
+  { time: 222, line: "Baby, I'm dancing in the dark with you between my arms" },
+  { time: 233, line: "I have faith in what I see, now I know I have met an angel in person" },
+  { time: 245, line: "And she looks perfect — you look perfect tonight" },
+];
 
 export const OPTIMIZER_FEATURES: string[] = [
   "Pembersihan background process & cache secara otomatis",
@@ -104,28 +146,28 @@ export const ACTIVATION_STEPS = [
 export const WHATSAPP_HUBS: WhatsAppChannelItem[] = [
   {
     id: "wa-group",
-    badge: "LINK GROUP",
-    category: "COMMUNITY",
+    badge: "GRUP RESMI",
+    category: "COMMUNITY HUB",
     title: "Grup WhatsApp Resmi",
     description:
       "Masuk ke dalam grup utama untuk mengecek stok akun game terbaru, menanyakan detail spek akun, berdiskusi, dan bertransaksi langsung bersama Owner.",
+    accessMeta: "Akses Undangan Terverifikasi • Private Link",
+    statusLabel: "OPEN MEMBER",
     url: "https://chat.whatsapp.com/DPTHvwQUjzk4id0a2PC1Gq?s=cl&p=a&iam=2",
-    displayUrl: "chat.whatsapp.com/DPTHvwQUjzk4id0a2PC1Gq",
     ctaLabel: "Masuk Grup WhatsApp",
-    copyLabel: "Link Grup WhatsApp",
     variant: "group",
   },
   {
     id: "wa-channel",
     badge: "SALURAN OFFICIAL",
-    category: "BROADCAST",
+    category: "LIVE BROADCAST",
     title: "Saluran Official WhatsApp",
     description:
       "Ikuti saluran resmi VELZXD agar tidak ketinggalan drop stok akun game terbaru, info harga promo, update versi Optimizer, serta bukti testimoni.",
+    accessMeta: "Update Stok & Info Resmi • 1-Klik Ikuti",
+    statusLabel: "ACTIVE FEED",
     url: "https://whatsapp.com/channel/0029Vb8u6a9GJP8H3Jy7bG0I",
-    displayUrl: "whatsapp.com/channel/0029Vb8u6a9GJP8H3Jy7bG0I",
     ctaLabel: "Ikuti Saluran Official",
-    copyLabel: "Link Saluran Official",
     variant: "channel",
   },
 ];
@@ -141,20 +183,22 @@ export const ACCOUNT_GUARANTEES = [
   },
   {
     code: "03 / JALUR RESMI",
-    text: "Pastikan hanya masuk melalui link Grup & Saluran resmi di website VELZXD.",
+    text: "Pastikan hanya masuk melalui tombol Grup & Saluran resmi di website VELZXD.",
   },
   {
     code: "04 / DIRECT DEAL",
-    text: "Konfirmasi pembelian langsung ke nomor WhatsApp Utama atau Cadangan resmi.",
+    text: "Konfirmasi pembelian langsung ke WhatsApp Utama atau WhatsApp Cadangan resmi.",
   },
 ];
 
 export const OWNER_CONTACTS: OwnerContact[] = [
   {
     id: "tiktok",
+    category: "social",
     platform: "TIKTOK OFFICIAL",
     badge: "TIKTOK",
-    handle: "@emu_velz",
+    title: "@emu_velz",
+    subtitle: "Official TikTok Creator",
     copyValue: "@emu_velz",
     copyLabel: "Username TikTok",
     description:
@@ -164,9 +208,11 @@ export const OWNER_CONTACTS: OwnerContact[] = [
   },
   {
     id: "instagram",
+    category: "social",
     platform: "INSTAGRAM OFFICIAL",
     badge: "INSTAGRAM",
-    handle: "@fidz_alq",
+    title: "@fidz_alq",
+    subtitle: "Official Instagram Profile",
     copyValue: "@fidz_alq",
     copyLabel: "Username Instagram",
     description:
@@ -176,26 +222,26 @@ export const OWNER_CONTACTS: OwnerContact[] = [
   },
   {
     id: "wa-main",
+    category: "whatsapp",
     platform: "WHATSAPP UTAMA",
-    badge: "WA UTAMA",
-    handle: "0823-2463-4848",
-    copyValue: "082324634848",
-    copyLabel: "Nomor WA Utama",
+    badge: "PRIORITAS",
+    title: "WhatsApp Utama",
+    subtitle: "Fast Response • Order & Support",
     description:
-      "Nomor utama untuk pemesanan Optimizer APK, aktivasi Lisensi Login, dan pembelian Akun Game.",
+      "Jalur chat utama untuk pemesanan Optimizer APK, aktivasi Lisensi Login, dan pembelian Akun Game.",
     href: "https://wa.me/6282324634848?text=Halo%20VELZXD%2C%20saya%20ingin%20order%20atau%20bertanya%20tentang%20produk.",
     ctaLabel: "Chat WA Utama",
     featured: true,
   },
   {
     id: "wa-backup",
+    category: "whatsapp",
     platform: "WHATSAPP CADANGAN",
-    badge: "WA CADANGAN",
-    handle: "0888-8268-989",
-    copyValue: "08888268989",
-    copyLabel: "Nomor WA Cadangan",
+    badge: "CADANGAN",
+    title: "WhatsApp Cadangan",
+    subtitle: "Admin Alternatif • Resmi VELZXD",
     description:
-      "Nomor WhatsApp cadangan resmi apabila nomor utama sedang sibuk atau dalam antrean chat.",
+      "Jalur WhatsApp cadangan resmi apabila kontak utama sedang sibuk atau dalam antrean pesan.",
     href: "https://wa.me/628888268989?text=Halo%20Admin%20Cadangan%20VELZXD%2C%20saya%20ingin%20order%20atau%20bertanya%20tentang%20produk.",
     ctaLabel: "Chat WA Cadangan",
   },
@@ -215,6 +261,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Apa perbedaan WhatsApp Utama dan WhatsApp Cadangan?",
     answer:
-      "WhatsApp Utama (082324634848) adalah jalur prioritas untuk seluruh order dan dukungan teknis. Jika sedang antre atau butuh respon alternatif, Anda dapat menghubungi WhatsApp Cadangan resmi (08888268989).",
+      "WhatsApp Utama adalah jalur prioritas untuk seluruh order dan dukungan teknis. Jika sedang antre atau butuh respon alternatif, Anda dapat langsung menekan tombol WhatsApp Cadangan resmi di bagian Profil Owner.",
   },
 ];

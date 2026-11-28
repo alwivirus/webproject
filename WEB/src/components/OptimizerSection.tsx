@@ -23,13 +23,19 @@ export default function OptimizerSection({
   return (
     <section
       id="optimizer"
-      className="border-t border-neutral-800/80 py-20 sm:py-24"
+      className="relative overflow-hidden border-t border-white/[0.08] py-20 sm:py-24"
     >
-      <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-1/3 h-[340px] w-[340px] rounded-full bg-white/[0.025] blur-[120px]"
+      />
+
+      <div className="relative mx-auto w-full max-w-[1160px] px-5 sm:px-6">
         {/* Section Header */}
-        <div className="reveal mb-11 flex flex-col justify-between gap-4 lg:flex-row lg:items-end lg:gap-8">
+        <div className="reveal mb-12 flex flex-col justify-between gap-4 lg:flex-row lg:items-end lg:gap-8">
           <div className="max-w-[520px]">
-            <span className="mb-2.5 inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500">
+            <span className="mb-2.5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500">
+              <span className="h-px w-5 bg-neutral-600" />
               PRODUK 01 // SOFTWARE &amp; ACCESS
             </span>
             <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
@@ -37,7 +43,8 @@ export default function OptimizerSection({
             </h2>
           </div>
           <p className="max-w-[480px] text-sm leading-relaxed text-neutral-400 sm:text-[0.95rem]">
-            Paket optimasi perangkat terstruktur dari <strong className="text-white">VELZXD</strong> yang terdiri dari file aplikasi{" "}
+            Paket optimasi perangkat terstruktur dari{" "}
+            <strong className="text-white">VELZXD</strong> yang terdiri dari file aplikasi{" "}
             <strong className="text-white">Optimizer APK</strong> dan{" "}
             <strong className="text-white">Lisensi Login</strong> resmi untuk membuka seluruh fitur performa.
           </p>
@@ -46,9 +53,14 @@ export default function OptimizerSection({
         {/* Two Core Cards: APK + Lisensi Login */}
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Card 1: Optimizer APK */}
-          <article className="reveal flex flex-col rounded-2xl border border-neutral-800 bg-[#111111] p-6 transition hover:-translate-y-0.5 hover:border-neutral-600 sm:p-7">
+          <article className="reveal group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-b from-white/[0.045] to-white/[0.012] p-6 shadow-[0_18px_50px_rgba(0,0,0,0.5)] transition duration-300 hover:-translate-y-1 hover:border-white/25 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-50 transition group-hover:opacity-100"
+            />
+
             <div className="mb-6 flex items-center justify-between">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-neutral-700 bg-[#181818] text-white">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-white">
                 <ApkIcon className="h-5 w-5" />
               </div>
               <span className="rounded-full bg-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-black">
@@ -75,7 +87,7 @@ export default function OptimizerSection({
               ))}
             </ul>
 
-            <div className="mt-auto flex items-center justify-between border-t border-neutral-800 pt-4 text-xs text-neutral-500">
+            <div className="mt-auto flex items-center justify-between border-t border-white/[0.08] pt-4 text-xs text-neutral-500">
               <span>
                 Format: <strong className="font-semibold text-neutral-200">.APK Official</strong>
               </span>
@@ -93,7 +105,7 @@ export default function OptimizerSection({
                     "Paket Lengkap (APK + Lisensi)"
                   )
                 }
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-black transition hover:bg-neutral-200"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-black shadow-[0_8px_28px_rgba(255,255,255,0.14)] transition hover:bg-neutral-200"
               >
                 <span>Order Optimizer APK</span>
                 <ArrowRightIcon className="h-4 w-4" />
@@ -102,12 +114,17 @@ export default function OptimizerSection({
           </article>
 
           {/* Card 2: Lisensi Login */}
-          <article className="reveal flex flex-col rounded-2xl border border-neutral-700/80 bg-gradient-to-b from-[#171717] to-[#101010] p-6 transition hover:-translate-y-0.5 hover:border-neutral-500 sm:p-7">
+          <article className="reveal group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.15] bg-gradient-to-b from-white/[0.07] to-white/[0.015] p-6 shadow-[0_18px_50px_rgba(0,0,0,0.55)] transition duration-300 hover:-translate-y-1 hover:border-white/35 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent"
+            />
+
             <div className="mb-6 flex items-center justify-between">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-black">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-black shadow-[0_0_24px_rgba(255,255,255,0.2)]">
                 <KeyIcon className="h-5 w-5" />
               </div>
-              <span className="rounded-full border border-neutral-700 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-neutral-300">
+              <span className="rounded-full border border-white/20 bg-white/[0.05] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-neutral-200">
                 KOMPONEN 02
               </span>
             </div>
@@ -123,10 +140,10 @@ export default function OptimizerSection({
               {LICENSE_TIERS.map((tier) => (
                 <div
                   key={tier.id}
-                  className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 ${
+                  className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 transition ${
                     tier.featured
-                      ? "border-white/30 bg-white/[0.06]"
-                      : "border-neutral-800 bg-white/[0.02]"
+                      ? "border-white/30 bg-white/[0.08]"
+                      : "border-white/[0.08] bg-black/40 hover:border-white/20"
                   }`}
                 >
                   <div>
@@ -150,7 +167,7 @@ export default function OptimizerSection({
                     className={`shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                       tier.featured
                         ? "bg-white text-black hover:bg-neutral-200"
-                        : "border border-neutral-700 bg-[#1a1a1a] text-white hover:border-neutral-500"
+                        : "border border-white/15 bg-white/[0.07] text-white hover:border-white/35"
                     }`}
                   >
                     Pilih
@@ -159,7 +176,7 @@ export default function OptimizerSection({
               ))}
             </div>
 
-            <div className="mt-auto flex items-center justify-between border-t border-neutral-800 pt-4 text-xs text-neutral-500">
+            <div className="mt-auto flex items-center justify-between border-t border-white/[0.08] pt-4 text-xs text-neutral-500">
               <span>
                 Aktivasi: <strong className="font-semibold text-neutral-200">Instan via Admin</strong>
               </span>
@@ -171,16 +188,16 @@ export default function OptimizerSection({
         </div>
 
         {/* 3-Step Activation Flow */}
-        <div className="reveal mt-7 overflow-hidden rounded-2xl border border-neutral-800 bg-[#0e0e0e]">
-          <div className="flex items-center justify-between border-b border-neutral-800 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-500">
+        <div className="reveal mt-7 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02]">
+          <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-500">
             <span>ALUR AKTIVASI OPTIMIZER</span>
             <span>3 LANGKAH MUDAH</span>
           </div>
 
-          <div className="grid divide-y divide-neutral-800 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          <div className="grid divide-y divide-white/[0.08] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             {ACTIVATION_STEPS.map((item) => (
               <div key={item.step} className="p-6">
-                <span className="mb-3.5 inline-block rounded-md border border-neutral-700 px-2.5 py-0.5 font-mono text-xs text-white">
+                <span className="mb-3.5 inline-block rounded-md border border-white/20 bg-white/[0.04] px-2.5 py-0.5 font-mono text-xs text-white">
                   {item.step}
                 </span>
                 <h4 className="mb-1.5 font-display text-base font-semibold text-white">

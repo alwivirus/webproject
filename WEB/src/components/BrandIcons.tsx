@@ -1,89 +1,64 @@
 import React from "react";
+import Image from "next/image";
+import { SITE_INFO } from "@/data/catalog";
 
 interface IconProps {
   className?: string;
 }
 
+interface ProfileEmblemProps extends IconProps {
+  imageFilterClass?: string;
+}
+
 /**
- * Compact architectural geometric logo mark for VELZXD (Monochrome V + precision frame)
+ * Official VELZXD circular transparent PNG logo mark (Navbar, Preloader, Footer)
  */
 export function VelzxdMark({ className = "w-9 h-9" }: IconProps) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 36 36"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <polygon
-        points="18,2 33,10 33,26 18,34 3,26 3,10"
-        stroke="currentColor"
-        strokeWidth="1.7"
-      />
-      <path
-        d="M10.5 12L18 25.5L25.5 12"
-        stroke="currentColor"
-        strokeWidth="2.3"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      <path d="M14.5 12H21.5" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="18" cy="7.5" r="1.2" fill="currentColor" />
-    </svg>
+    <Image
+      src={SITE_INFO.logoPath}
+      alt="VELZXD Logo"
+      width={64}
+      height={64}
+      priority
+      className={`${className} rounded-full object-contain drop-shadow-[0_0_12px_rgba(255,255,255,0.16)] select-none`}
+    />
   );
 }
 
 /**
- * Large detailed geometric monochrome profile emblem for Owner / Dev VELZXD
+ * Large official VELZXD circular transparent PNG emblem for Owner / Dev Profile Card
  */
-export function VelzxdProfileEmblem({ className = "w-20 h-20" }: IconProps) {
+export function VelzxdProfileEmblem({
+  className = "w-24 h-24",
+  imageFilterClass = "",
+}: ProfileEmblemProps) {
+  return (
+    <div
+      className={`${className} relative flex items-center justify-center rounded-full p-1 ring-1 ring-white/25 bg-black/70 shadow-[0_0_36px_rgba(255,255,255,0.12)]`}
+    >
+      <Image
+        src={SITE_INFO.logoPath}
+        alt="Logo Profil VELZXD"
+        width={192}
+        height={192}
+        className={`h-full w-full rounded-full object-contain select-none transition-all duration-300 ${imageFilterClass}`}
+      />
+    </div>
+  );
+}
+
+/** Official Spotify Brand Vector Glyph */
+export function SpotifyIcon({ className = "w-5 h-5" }: IconProps) {
   return (
     <svg
       className={className}
-      viewBox="0 0 96 96"
-      fill="none"
+      viewBox="0 0 24 24"
+      fill="currentColor"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="Logo Profil VELZXD"
+      aria-hidden="true"
     >
-      <rect
-        x="3"
-        y="3"
-        width="90"
-        height="90"
-        rx="18"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeOpacity="0.28"
-      />
-      <polygon
-        points="48,11 81,29.5 81,66.5 48,85 15,66.5 15,29.5"
-        fill="#141414"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-      <polygon
-        points="48,19 74,33.5 74,62.5 48,77 22,62.5 22,33.5"
-        stroke="currentColor"
-        strokeWidth="0.9"
-        strokeOpacity="0.32"
-      />
-      {/* Precision geometric V monogram + subtle X crosshair */}
-      <path
-        d="M32.5 34.5L48 63.5L63.5 34.5"
-        stroke="currentColor"
-        strokeWidth="4.2"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      <path d="M40 34.5H56" stroke="currentColor" strokeWidth="2.5" />
-      <path
-        d="M44 68.5L52 68.5"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeOpacity="0.7"
-      />
-      <circle cx="48" cy="25.5" r="2.1" fill="currentColor" />
+      <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 0 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.452-1.492c3.632-1.102 8.147-.568 11.232 1.329a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.794c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.954 1.612z" />
     </svg>
   );
 }
@@ -212,6 +187,24 @@ export function KeyIcon({ className = "w-5 h-5" }: IconProps) {
   );
 }
 
+export function ShieldLockIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>
+  );
+}
+
 export function CheckIcon({ className = "w-4 h-4" }: IconProps) {
   return (
     <svg
@@ -322,6 +315,33 @@ export function PlayIcon({ className = "w-4 h-4" }: IconProps) {
     <svg
       className={className}
       viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <polygon points="6 4 20 12 6 20 6 4" />
+    </svg>
+  );
+}
+
+export function PauseIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <rect x="6" y="4" width="4.2" height="16" rx="1" />
+      <rect x="13.8" y="4" width="4.2" height="16" rx="1" />
+    </svg>
+  );
+}
+
+export function SkipBackIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.9"
@@ -329,7 +349,45 @@ export function PlayIcon({ className = "w-4 h-4" }: IconProps) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <polygon points="5 3 19 12 5 21 5 3" />
+      <polygon points="19 20 9 12 19 4 19 20" fill="currentColor" />
+      <line x1="5" y1="19" x2="5" y2="5" />
+    </svg>
+  );
+}
+
+export function SkipForwardIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <polygon points="5 4 15 12 5 20 5 4" fill="currentColor" />
+      <line x1="19" y1="5" x2="19" y2="19" />
+    </svg>
+  );
+}
+
+export function MusicNoteIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
     </svg>
   );
 }

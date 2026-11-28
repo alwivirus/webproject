@@ -10,12 +10,16 @@ import OwnerSection from "./OwnerSection";
 import FaqSection from "./FaqSection";
 import Footer from "./Footer";
 import OrderModal from "./OrderModal";
+import SpotifyMusicPlayer from "./SpotifyMusicPlayer";
 import Toast from "./Toast";
 
 export default function StorefrontClient() {
   const [preloaderRunId, setPreloaderRunId] = useState<number>(1);
   const [siteReady, setSiteReady] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>("home");
+
+  const [musicPlaying, setMusicPlaying] = useState<boolean>(false);
+  const [musicExpanded, setMusicExpanded] = useState<boolean>(false);
 
   const [orderOpen, setOrderOpen] = useState<boolean>(false);
   const [orderProduct, setOrderProduct] = useState<string>(
@@ -79,12 +83,29 @@ export default function StorefrontClient() {
 
   const handleReplayIntro = useCallback(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
+    setMusicPlaying(false);
     setSiteReady(false);
     setPreloaderRunId((prev) => prev + 1);
   }, []);
 
   const handlePreloaderComplete = useCallback(() => {
     setSiteReady(true);
+  }, []);
+
+  const handleToggleMusic = useCallback(() => {
+    setMusicPlaying((prev) => {
+      const next = !prev;
+      showToast(
+        next
+          ? "Memutar: Ed Sheeran - Perfect (Lyrics)"
+          : "Musik dimatikan"
+      );
+      return next;
+    });
+  }, [showToast]);
+
+  const handleOpenMusicPlayer = useCallback(() => {
+    setMusicExpanded(true);
   }, []);
 
   // Lock body scroll during preloader or open modal
@@ -171,7 +192,7 @@ export default function StorefrontClient() {
       />
 
       <div
-        className={`min-h-screen bg-[#090909] text-[#f2f2f2] transition-all duration-700 ${
+        className={`min-h-screen bg-[#070707] text-[#f2f2f2] transition-all duration-700 ${
           siteReady
             ? "translate-y-0 opacity-100"
             : "translate-y-3 opacity-0"
@@ -180,18 +201,35 @@ export default function StorefrontClient() {
         <Navbar
           activeSection={activeSection}
           onReplayIntro={handleReplayIntro}
+          musicPlaying={musicPlaying}
+          onToggleMusic={handleToggleMusic}
+          onOpenMusicPlayer={handleOpenMusicPlayer}
         />
 
         <main>
-          <HeroSection />
+          <HeroSection
+            musicPlaying={musicPlaying}
+            onToggleMusic={handleToggleMusic}
+            onOpenMusicPlayer={handleOpenMusicPlayer}
+          />
           <OptimizerSection onOpenOrder={handleOpenOrder} />
-          <AkunGameSection onCopy={handleCopy} />
+          <AkunGameSection />
           <OwnerSection onCopy={handleCopy} />
           <FaqSection />
         </main>
 
         <Footer onReplayIntro={handleReplayIntro} />
       </div>
+
+      {/* Spotify-Style Monochrome Music Player */}
+      {siteReady && (
+        <SpotifyMusicPlayer
+          isPlaying={musicPlaying}
+          onPlayingChange={setMusicPlaying}
+          expanded={musicExpanded}
+          onExpandedChange={setMusicExpanded}
+        />
+      )}
 
       <OrderModal
         open={orderOpen}
