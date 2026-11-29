@@ -61,8 +61,8 @@ export const SITE_INFO = {
  * (mis. https://sociabuzz.com/username/shop atau https://sociabuzz.com/username/tribe)
  */
 export const SOCIABUZZ_CONFIG = {
-  shopUrl: "https://sociabuzz.com/velzxd/shop",
-  tribeUrl: "https://sociabuzz.com/velzxd/tribe",
+  shopUrl: "https://sociabuzz.com/el_hugonewera/tribe",
+  tribeUrl: "https://sociabuzz.com/el_hugonewera/tribe",
   feeAmount: 1000,
   feeLabel: "+ Fee Rp 1.000",
   feeNote: "Transaksi via SociaBuzz (QRIS / E-Wallet / VA) dikenakan biaya admin +Rp 1.000.",
