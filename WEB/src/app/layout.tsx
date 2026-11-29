@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "VELZXD — Optimizer & Akun Game Official",
   description:
-    "Website katalog resmi VELZXD — Optimizer APK lengkap dengan Lisensi Login terverifikasi serta Hub Akun Game melalui Grup & Saluran WhatsApp Official.",
+    "Website katalog resmi VELZXD — Optimizer PC / Laptop (Windows) lengkap dengan Lisensi Login terverifikasi serta Hub Akun Game melalui Grup & Saluran WhatsApp Official.",
 };
 
 export const viewport: Viewport = {

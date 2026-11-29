@@ -23,10 +23,10 @@ export default function StorefrontClient() {
 
   const [orderOpen, setOrderOpen] = useState<boolean>(false);
   const [orderProduct, setOrderProduct] = useState<string>(
-    "Optimizer APK + Lisensi Login"
+    "Optimizer PC / Laptop + Lisensi Login"
   );
   const [orderTier, setOrderTier] = useState<string>(
-    "Paket Lengkap (APK + Lisensi)"
+    "Paket Lengkap (App PC/Laptop + Lisensi)"
   );
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);

@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { SITE_INFO } from "@/data/catalog";
-import { ArrowUpRightIcon, CloseIcon } from "./BrandIcons";
+import { SITE_INFO, SOCIABUZZ_CONFIG } from "@/data/catalog";
+import { ArrowUpRightIcon, CloseIcon, SociaBuzzIcon } from "./BrandIcons";
 
 interface OrderModalProps {
   open: boolean;
@@ -13,7 +13,7 @@ interface OrderModalProps {
 }
 
 const TIER_OPTIONS = [
-  "Paket Lengkap (APK + Lisensi)",
+  "Paket Lengkap (App PC/Laptop + Lisensi)",
   "Lisensi Mingguan (7 Hari)",
   "Lisensi Bulanan (30 Hari)",
   "Lisensi Permanent (Lifetime)",
@@ -29,6 +29,7 @@ export default function OrderModal({
   const [product, setProduct] = useState(initialProduct);
   const [tier, setTier] = useState(initialTier);
   const [device, setDevice] = useState("");
+  const [payMethod, setPayMethod] = useState<"whatsapp" | "sociabuzz">("whatsapp");
   const [waTarget, setWaTarget] = useState<string>(SITE_INFO.waPrimaryNumber);
 
   useEffect(() => {
@@ -49,6 +50,13 @@ export default function OrderModal({
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (payMethod === "sociabuzz") {
+      window.open(SOCIABUZZ_CONFIG.shopUrl, "_blank", "noopener,noreferrer");
+      onClose();
+      onSubmitted("Membuka SociaBuzz VELZXD (+ Fee Rp 1.000)...");
+      return;
+    }
 
     const lines = [
       `Halo Owner ${SITE_INFO.brand}, saya ingin order:`,
@@ -147,64 +155,122 @@ export default function OrderModal({
               htmlFor="orderDevice"
               className="text-xs font-semibold text-neutral-400"
             >
-              Tipe Perangkat (Opsional)
+              Spesifikasi PC / Laptop (Opsional)
             </label>
             <input
               id="orderDevice"
               type="text"
               value={device}
               onChange={(e) => setDevice(e.target.value)}
-              placeholder="Contoh: POCO X6 Pro / Samsung A55"
+              placeholder="Contoh: Windows 11 / Laptop Gaming / PC Ryzen 5"
               className="w-full rounded-xl border border-white/15 bg-[#080808] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-600 outline-none transition focus:border-white"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
             <span className="text-xs font-semibold text-neutral-400">
-              Pilih Jalur WhatsApp Resmi
+              Pilih Metode Order
             </span>
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
-                onClick={() => setWaTarget(SITE_INFO.waPrimaryNumber)}
+                onClick={() => setPayMethod("whatsapp")}
                 className={`flex flex-col rounded-xl border p-3 text-left transition ${
-                  waTarget === SITE_INFO.waPrimaryNumber
+                  payMethod === "whatsapp"
                     ? "border-white bg-white/[0.09]"
                     : "border-white/10 bg-[#080808] hover:border-white/25"
                 }`}
               >
                 <strong className="text-sm font-semibold text-white">
-                  WA Utama
+                  WhatsApp
                 </strong>
                 <small className="font-mono text-[10px] uppercase tracking-[0.06em] text-neutral-400">
-                  Prioritas Cepat
+                  Tanpa Fee Admin
                 </small>
               </button>
 
               <button
                 type="button"
-                onClick={() => setWaTarget(SITE_INFO.waBackupNumber)}
+                onClick={() => setPayMethod("sociabuzz")}
                 className={`flex flex-col rounded-xl border p-3 text-left transition ${
-                  waTarget === SITE_INFO.waBackupNumber
+                  payMethod === "sociabuzz"
                     ? "border-white bg-white/[0.09]"
                     : "border-white/10 bg-[#080808] hover:border-white/25"
                 }`}
               >
-                <strong className="text-sm font-semibold text-white">
-                  WA Cadangan
+                <strong className="flex items-center gap-1.5 text-sm font-semibold text-white">
+                  <SociaBuzzIcon className="h-3.5 w-3.5" />
+                  <span>SociaBuzz</span>
                 </strong>
-                <small className="font-mono text-[10px] uppercase tracking-[0.06em] text-neutral-400">
-                  Jalur Alternatif
+                <small className="font-mono text-[10px] uppercase tracking-[0.06em] text-neutral-300">
+                  {SOCIABUZZ_CONFIG.feeLabel}
                 </small>
               </button>
             </div>
           </div>
 
+          {payMethod === "whatsapp" ? (
+            <div className="flex flex-col gap-1.5">
+              <span className="text-xs font-semibold text-neutral-400">
+                Pilih Jalur WhatsApp Resmi
+              </span>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setWaTarget(SITE_INFO.waPrimaryNumber)}
+                  className={`flex flex-col rounded-xl border p-3 text-left transition ${
+                    waTarget === SITE_INFO.waPrimaryNumber
+                      ? "border-white bg-white/[0.09]"
+                      : "border-white/10 bg-[#080808] hover:border-white/25"
+                  }`}
+                >
+                  <strong className="text-sm font-semibold text-white">
+                    WA Utama
+                  </strong>
+                  <small className="font-mono text-[10px] uppercase tracking-[0.06em] text-neutral-400">
+                    Prioritas Cepat
+                  </small>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setWaTarget(SITE_INFO.waBackupNumber)}
+                  className={`flex flex-col rounded-xl border p-3 text-left transition ${
+                    waTarget === SITE_INFO.waBackupNumber
+                      ? "border-white bg-white/[0.09]"
+                      : "border-white/10 bg-[#080808] hover:border-white/25"
+                  }`}
+                >
+                  <strong className="text-sm font-semibold text-white">
+                    WA Cadangan
+                  </strong>
+                  <small className="font-mono text-[10px] uppercase tracking-[0.06em] text-neutral-400">
+                    Jalur Alternatif
+                  </small>
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-xl border border-white/15 bg-white/[0.04] p-3.5 text-xs leading-relaxed text-neutral-300">
+              <div className="mb-1 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-white">
+                <span>BIAYA ADMIN SOCIABUZZ</span>
+                <span>+ RP 1.000</span>
+              </div>
+              <p className="text-neutral-400">
+                Pembayaran mendukung QRIS, GoPay, OVO, DANA, &amp; Transfer Bank. Setelah bayar, simpan bukti transaksi dan konfirmasi ke WA Utama untuk aktivasi Lisensi Login.
+              </p>
+            </div>
+          )}
+
           <button
             type="submit"
             className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-black shadow-[0_8px_28px_rgba(255,255,255,0.16)] transition hover:bg-neutral-200"
           >
-            <span>Lanjutkan ke WhatsApp</span>
+            <span>
+              {payMethod === "sociabuzz"
+                ? "Lanjutkan ke SociaBuzz (+Rp 1.000)"
+                : "Lanjutkan ke WhatsApp"}
+            </span>
             <ArrowUpRightIcon className="h-4 w-4" />
           </button>
         </form>

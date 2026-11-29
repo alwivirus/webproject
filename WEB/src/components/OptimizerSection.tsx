@@ -5,12 +5,15 @@ import {
   ACTIVATION_STEPS,
   LICENSE_TIERS,
   OPTIMIZER_FEATURES,
+  SOCIABUZZ_CONFIG,
 } from "@/data/catalog";
 import {
-  ApkIcon,
   ArrowRightIcon,
+  ArrowUpRightIcon,
   CheckIcon,
+  DesktopPcIcon,
   KeyIcon,
+  SociaBuzzIcon,
 } from "./BrandIcons";
 
 interface OptimizerSectionProps {
@@ -43,16 +46,16 @@ export default function OptimizerSection({
             </h2>
           </div>
           <p className="max-w-[480px] text-sm leading-relaxed text-neutral-400 sm:text-[0.95rem]">
-            Paket optimasi perangkat terstruktur dari{" "}
-            <strong className="text-white">VELZXD</strong> yang terdiri dari file aplikasi{" "}
-            <strong className="text-white">Optimizer APK</strong> dan{" "}
+            Paket optimasi performa <strong className="text-white">PC &amp; Laptop (Windows)</strong> terstruktur dari{" "}
+            <strong className="text-white">VELZXD</strong> yang terdiri dari aplikasi{" "}
+            <strong className="text-white">Optimizer Desktop</strong> dan{" "}
             <strong className="text-white">Lisensi Login</strong> resmi untuk membuka seluruh fitur performa.
           </p>
         </div>
 
-        {/* Two Core Cards: APK + Lisensi Login */}
+        {/* Two Core Cards: Desktop App + Lisensi Login */}
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* Card 1: Optimizer APK */}
+          {/* Card 1: Optimizer PC / Laptop */}
           <article className="reveal group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-b from-white/[0.045] to-white/[0.012] p-6 shadow-[0_18px_50px_rgba(0,0,0,0.5)] transition duration-300 hover:-translate-y-1 hover:border-white/25 sm:p-7">
             <div
               aria-hidden="true"
@@ -61,18 +64,18 @@ export default function OptimizerSection({
 
             <div className="mb-6 flex items-center justify-between">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-white">
-                <ApkIcon className="h-5 w-5" />
+                <DesktopPcIcon className="h-5 w-5" />
               </div>
               <span className="rounded-full bg-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-black">
-                KOMPONEN 01
+                PC / LAPTOP
               </span>
             </div>
 
             <h3 className="mb-2.5 font-display text-2xl font-bold tracking-[-0.02em] text-white">
-              Optimizer APK
+              Optimizer PC / Laptop
             </h3>
             <p className="mb-6 text-sm leading-relaxed text-neutral-400">
-              Aplikasi ringan berbasis Android yang dirancang untuk memaksimalkan stabilitas sistem, mengurangi lag, dan menjaga frame rate tetap konsisten saat bermain game.
+              Aplikasi desktop ringan khusus Windows (PC &amp; Laptop) yang dirancang untuk memaksimalkan performa sistem, memangkas delay, dan menjaga FPS tetap stabil saat bermain game.
             </p>
 
             <ul className="mb-6 flex flex-col gap-3">
@@ -89,28 +92,45 @@ export default function OptimizerSection({
 
             <div className="mt-auto flex items-center justify-between border-t border-white/[0.08] pt-4 text-xs text-neutral-500">
               <span>
-                Format: <strong className="font-semibold text-neutral-200">.APK Official</strong>
+                Format: <strong className="font-semibold text-neutral-200">Desktop App (.EXE)</strong>
               </span>
               <span>
-                Platform: <strong className="font-semibold text-neutral-200">Android</strong>
+                Platform: <strong className="font-semibold text-neutral-200">PC / Laptop (Windows)</strong>
               </span>
             </div>
 
-            <div className="mt-5">
+            <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() =>
                   onOpenOrder(
-                    "Optimizer APK + Lisensi Login",
-                    "Paket Lengkap (APK + Lisensi)"
+                    "Optimizer PC / Laptop + Lisensi Login",
+                    "Paket Lengkap (App PC/Laptop + Lisensi)"
                   )
                 }
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-black shadow-[0_8px_28px_rgba(255,255,255,0.14)] transition hover:bg-neutral-200"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3.5 text-sm font-semibold text-black shadow-[0_8px_28px_rgba(255,255,255,0.14)] transition hover:bg-neutral-200"
               >
-                <span>Order Optimizer APK</span>
+                <span>Order via WA</span>
                 <ArrowRightIcon className="h-4 w-4" />
               </button>
+
+              <a
+                href={SOCIABUZZ_CONFIG.shopUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3.5 text-sm font-semibold text-white transition hover:border-white/35 hover:bg-white/[0.11]"
+              >
+                <SociaBuzzIcon className="h-4 w-4 shrink-0" />
+                <span>SociaBuzz</span>
+                <span className="rounded bg-white/15 px-1.5 py-0.5 font-mono text-[10px] text-neutral-200">
+                  +1K
+                </span>
+                <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0" />
+              </a>
             </div>
+            <p className="mt-2.5 text-center font-mono text-[10px] text-neutral-500">
+              {SOCIABUZZ_CONFIG.feeNote}
+            </p>
           </article>
 
           {/* Card 2: Lisensi Login */}

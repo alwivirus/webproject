@@ -19,7 +19,7 @@ const PRELOADER_DURATION_MS = 5200;
 
 const STATUS_STAGES = [
   { upTo: 24, text: "MEMUAT ANTARMUKA SISTEM..." },
-  { upTo: 54, text: "MENYIAPKAN MODUL OPTIMIZER APK..." },
+  { upTo: 54, text: "MENYIAPKAN MODUL OPTIMIZER PC / LAPTOP..." },
   { upTo: 82, text: "MENYINKRONKAN SALURAN AKUN GAME..." },
   { upTo: 99, text: "MEMVERIFIKASI KONTAK OFFICIAL..." },
   { upTo: 100, text: "AKSES DITERIMA // MASUK KE HOME" },

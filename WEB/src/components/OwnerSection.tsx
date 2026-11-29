@@ -1,13 +1,19 @@
 "use client";
 
 import React, { useState } from "react";
-import { OWNER_CONTACTS, SITE_INFO, type OwnerContact } from "@/data/catalog";
+import {
+  OWNER_CONTACTS,
+  SITE_INFO,
+  SOCIABUZZ_CONFIG,
+  type OwnerContact,
+} from "@/data/catalog";
 import {
   ArrowUpRightIcon,
   CheckIcon,
   CopyIcon,
   InstagramIcon,
   PhoneIcon,
+  SociaBuzzIcon,
   TikTokIcon,
   VelzxdProfileEmblem,
   WhatsAppIcon,
@@ -17,7 +23,7 @@ interface OwnerSectionProps {
   onCopy: (value: string, label: string) => void;
 }
 
-type ContactFilter = "all" | "social" | "whatsapp";
+type ContactFilter = "all" | "social" | "whatsapp" | "payment";
 type AvatarFilterId = "original" | "noir" | "silver" | "contrast";
 
 const AVATAR_FILTERS: { id: AvatarFilterId; label: string; className: string }[] = [
@@ -28,9 +34,10 @@ const AVATAR_FILTERS: { id: AvatarFilterId; label: string; className: string }[]
 ];
 
 const CONTACT_FILTERS: { id: ContactFilter; label: string }[] = [
-  { id: "all", label: "Semua Kontak" },
+  { id: "all", label: "Semua" },
   { id: "social", label: "Sosial Media" },
   { id: "whatsapp", label: "WhatsApp" },
+  { id: "payment", label: "SociaBuzz" },
 ];
 
 function renderPlatformIcon(id: OwnerContact["id"]) {
@@ -42,6 +49,8 @@ function renderPlatformIcon(id: OwnerContact["id"]) {
     case "wa-main":
     case "wa-backup":
       return <WhatsAppIcon className="h-5 w-5" />;
+    case "sociabuzz":
+      return <SociaBuzzIcon className="h-5 w-5" />;
   }
 }
 
@@ -160,7 +169,7 @@ export default function OwnerSection({ onCopy }: OwnerSectionProps) {
               </div>
 
               <p className="mb-5 border-y border-white/[0.08] py-4 text-sm leading-relaxed text-neutral-400">
-                Pengelola resmi <strong className="text-white">Optimizer APK &amp; Lisensi Login</strong> serta{" "}
+                Pengelola resmi <strong className="text-white">Optimizer PC / Laptop &amp; Lisensi Login</strong> serta{" "}
                 <strong className="text-white">Hub Akun Game</strong>. Seluruh transaksi resmi hanya melalui kontak terverifikasi di website ini.
               </p>
 
@@ -197,7 +206,7 @@ export default function OwnerSection({ onCopy }: OwnerSectionProps) {
                 <span className="mb-2.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-500">
                   OFFICIAL SOCIAL &amp; CHAT DOCK
                 </span>
-                <div className="grid grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-5 gap-2">
                   <a
                     href="https://www.tiktok.com/@emu_velz"
                     target="_blank"
@@ -241,6 +250,16 @@ export default function OwnerSection({ onCopy }: OwnerSectionProps) {
                     className="flex h-11 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] text-neutral-300 transition hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-black"
                   >
                     <PhoneIcon className="h-5 w-5" />
+                  </a>
+                  <a
+                    href={SOCIABUZZ_CONFIG.tribeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="SociaBuzz VELZXD"
+                    aria-label="SociaBuzz VELZXD"
+                    className="flex h-11 items-center justify-center rounded-xl border border-white/[0.09] bg-white/[0.03] text-neutral-300 transition hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-black"
+                  >
+                    <SociaBuzzIcon className="h-5 w-5" />
                   </a>
                 </div>
               </div>

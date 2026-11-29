@@ -63,6 +63,24 @@ export function SpotifyIcon({ className = "w-5 h-5" }: IconProps) {
   );
 }
 
+/** Crisp Monochrome SociaBuzz Lightning-Shop Emblem */
+export function SociaBuzzIcon({ className = "w-5 h-5" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 /** Official TikTok Brand Vector Glyph */
 export function TikTokIcon({ className = "w-5 h-5" }: IconProps) {
   return (
@@ -151,7 +169,7 @@ export function BroadcastIcon({ className = "w-6 h-6" }: IconProps) {
   );
 }
 
-export function ApkIcon({ className = "w-5 h-5" }: IconProps) {
+export function DesktopPcIcon({ className = "w-5 h-5" }: IconProps) {
   return (
     <svg
       className={className}
@@ -163,9 +181,10 @@ export function ApkIcon({ className = "w-5 h-5" }: IconProps) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <rect x="5" y="2" width="14" height="20" rx="2" />
-      <path d="M9 12l2 2 4-4" />
-      <line x1="12" y1="18" x2="12.01" y2="18" />
+      <rect x="2" y="3" width="20" height="14" rx="2" />
+      <line x1="8" y1="21" x2="16" y2="21" />
+      <line x1="12" y1="17" x2="12" y2="21" />
+      <path d="M9 10l2 2 4-4" />
     </svg>
   );
 }

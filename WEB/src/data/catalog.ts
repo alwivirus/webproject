@@ -21,8 +21,8 @@ export interface WhatsAppChannelItem {
 }
 
 export interface OwnerContact {
-  id: "tiktok" | "instagram" | "wa-main" | "wa-backup";
-  category: "social" | "whatsapp";
+  id: "tiktok" | "instagram" | "wa-main" | "wa-backup" | "sociabuzz";
+  category: "social" | "whatsapp" | "payment";
   platform: string;
   badge: string;
   title: string;
@@ -54,6 +54,18 @@ export const SITE_INFO = {
   introVideoPath: "/videos/intro.mp4",
   waPrimaryNumber: "6282324634848",
   waBackupNumber: "628888268989",
+} as const;
+
+/**
+ * PENGATURAN SOCIABUZZ — Ganti URL di bawah dengan link SociaBuzz resmi Anda
+ * (mis. https://sociabuzz.com/username/shop atau https://sociabuzz.com/username/tribe)
+ */
+export const SOCIABUZZ_CONFIG = {
+  shopUrl: "https://sociabuzz.com/velzxd/shop",
+  tribeUrl: "https://sociabuzz.com/velzxd/tribe",
+  feeAmount: 1000,
+  feeLabel: "+ Fee Rp 1.000",
+  feeNote: "Transaksi via SociaBuzz (QRIS / E-Wallet / VA) dikenakan biaya admin +Rp 1.000.",
 } as const;
 
 export const MUSIC_TRACK = {
@@ -93,10 +105,10 @@ export const PERFECT_LYRIC_CUES: LyricCue[] = [
 ];
 
 export const OPTIMIZER_FEATURES: string[] = [
-  "Pembersihan background process & cache secara otomatis",
-  "Optimasi respons sentuhan & stabilisasi FPS saat bermain",
-  "Ukuran ringan, antarmuka bersih, dan mudah dipasang",
-  "Dilengkapi panduan instalasi langsung dari Developer VELZXD",
+  "Pembersihan background services, temp file & RAM Windows otomatis",
+  "Optimasi input delay mouse/keyboard, power plan & stabilisasi FPS",
+  "Tweaking sistem & network latency agar PC / Laptop makin responsif",
+  "Aplikasi desktop ringan + panduan instalasi lengkap dari Developer VELZXD",
 ];
 
 export const LICENSE_TIERS: LicenseTier[] = [
@@ -104,13 +116,13 @@ export const LICENSE_TIERS: LicenseTier[] = [
     id: "weekly",
     name: "Lisensi Mingguan",
     duration: "Lisensi Mingguan (7 Hari)",
-    description: "Akses penuh 7 hari • Cocok untuk uji performa perangkat",
+    description: "Akses penuh 7 hari • Cocok untuk uji performa PC / Laptop",
   },
   {
     id: "monthly",
     name: "Lisensi Bulanan",
     duration: "Lisensi Bulanan (30 Hari)",
-    description: "Akses penuh 30 hari • Termasuk free update versi APK",
+    description: "Akses penuh 30 hari • Termasuk free update versi aplikasi",
   },
   {
     id: "permanent",
@@ -131,15 +143,15 @@ export const ACTIVATION_STEPS = [
   },
   {
     step: "02",
-    title: "Terima APK & Lisensi Login",
+    title: "Terima Aplikasi & Lisensi Login",
     description:
-      "Setelah konfirmasi pembayaran, Owner mengirimkan file Optimizer APK beserta kode Lisensi Login resmi.",
+      "Setelah konfirmasi pembayaran, Owner mengirimkan file aplikasi Optimizer PC / Laptop beserta kode Lisensi Login resmi.",
   },
   {
     step: "03",
     title: "Login & Aktifkan Optimizer",
     description:
-      "Pasang aplikasi, masukkan lisensi pribadi Anda, lalu aktifkan profil performa sebelum bermain game.",
+      "Jalankan aplikasi di PC / Laptop Anda, masukkan lisensi pribadi, lalu aktifkan preset optimasi sebelum bermain game.",
   },
 ];
 
@@ -228,7 +240,7 @@ export const OWNER_CONTACTS: OwnerContact[] = [
     title: "WhatsApp Utama",
     subtitle: "Fast Response • Order & Support",
     description:
-      "Jalur chat utama untuk pemesanan Optimizer APK, aktivasi Lisensi Login, dan pembelian Akun Game.",
+      "Jalur chat utama untuk pemesanan Optimizer PC / Laptop, aktivasi Lisensi Login, dan pembelian Akun Game.",
     href: "https://wa.me/6282324634848?text=Halo%20VELZXD%2C%20saya%20ingin%20order%20atau%20bertanya%20tentang%20produk.",
     ctaLabel: "Chat WA Utama",
     featured: true,
@@ -245,13 +257,25 @@ export const OWNER_CONTACTS: OwnerContact[] = [
     href: "https://wa.me/628888268989?text=Halo%20Admin%20Cadangan%20VELZXD%2C%20saya%20ingin%20order%20atau%20bertanya%20tentang%20produk.",
     ctaLabel: "Chat WA Cadangan",
   },
+  {
+    id: "sociabuzz",
+    category: "payment",
+    platform: "SOCIABUZZ OFFICIAL",
+    badge: "+ FEE 1K",
+    title: "SociaBuzz VELZXD",
+    subtitle: "Shop & Support • QRIS / E-Wallet",
+    description:
+      "Pembayaran otomatis & dukungan kreator via SociaBuzz (QRIS, Dana, OVO, GoPay, Transfer). Dikenakan biaya admin +Rp 1.000.",
+    href: SOCIABUZZ_CONFIG.tribeUrl,
+    ctaLabel: "Buka SociaBuzz",
+  },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "Bagaimana cara mendapatkan Optimizer APK dan Lisensi Login?",
+    question: "Bagaimana cara mendapatkan Aplikasi Optimizer PC / Laptop dan Lisensi Login?",
     answer:
-      "Pilih paket pada bagian Optimizer lalu klik tombol Order. Format pesan otomatis akan mengarahkan Anda ke WhatsApp Owner VELZXD (Utama atau Cadangan). Setelah transaksi terkonfirmasi, file APK resmi dan kode Lisensi Login langsung dikirimkan beserta panduan instalasi.",
+      "Pilih paket pada bagian Optimizer lalu klik tombol Order. Format pesan otomatis akan mengarahkan Anda ke WhatsApp Owner VELZXD (Utama atau Cadangan). Setelah transaksi terkonfirmasi, file aplikasi Optimizer PC / Laptop resmi dan kode Lisensi Login langsung dikirimkan beserta panduan instalasi.",
   },
   {
     question: "Di mana daftar stok Akun Game yang sedang ready dapat dilihat?",

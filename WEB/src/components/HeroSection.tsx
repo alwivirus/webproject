@@ -56,7 +56,7 @@ export default function HeroSection({
             <p className="mb-8 max-w-[560px] text-base leading-relaxed text-neutral-400 sm:text-[1.04rem]">
               Website katalog resmi{" "}
               <strong className="font-semibold text-white">VELZXD</strong> — menyediakan{" "}
-              <strong className="font-semibold text-white">Optimizer APK</strong> lengkap dengan{" "}
+              <strong className="font-semibold text-white">Optimizer PC / Laptop</strong> lengkap dengan{" "}
               <strong className="font-semibold text-white">Lisensi Login</strong> terverifikasi, serta akses stok{" "}
               <strong className="font-semibold text-white">Akun Game</strong> langsung melalui Grup WhatsApp &amp; Saluran Official.
             </p>
@@ -108,10 +108,10 @@ export default function HeroSection({
                 </div>
                 <div className="min-w-0 flex-1 py-0.5">
                   <strong className="block text-sm font-semibold text-white">
-                    Optimizer APK + Lisensi Login
+                    Optimizer PC / Laptop + Lisensi
                   </strong>
                   <span className="block text-xs text-neutral-400">
-                    Aplikasi optimasi performa + key akses resmi
+                    Aplikasi optimasi Windows + key akses resmi
                   </span>
                 </div>
                 <ChevronRightIcon className="h-4 w-4 text-neutral-500 transition-transform group-hover:translate-x-1 group-hover:text-white" />
